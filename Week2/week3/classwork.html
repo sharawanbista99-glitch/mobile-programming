@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Practice Profile</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef3f7;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            color:#1f618d;
+        }
+
+        #profile-card{
+            width:370px;
+            background:white;
+            padding:20px;
+            margin:auto;
+            border-radius:12px;
+            border:3px solid #d6eaf8;
+            text-align:center;
+            transition:0.3s;
+        }
+
+        #profile-photo{
+            width:160px;
+            height:160px;
+            object-fit:cover;
+            border:4px solid #3498db;
+        }
+
+        #student-name{
+            color:#2874a6;
+        }
+
+        /* FIXED HIGHLIGHT */
+        .highlighted{
+            border:5px solid #f39c12 !important;
+            background:#fcf3cf !important;
+            transform:scale(1.03);
+        }
+
+        .dark-mode{
+            background:#2c3e50 !important;
+            color:white;
+        }
+
+        .rounded{
+            border-radius:50%;
+        }
+
+        .shadow{
+            box-shadow:0px 0px 25px rgba(0,0,0,0.5);
+        }
+
+        button{
+            margin:5px;
+            padding:10px;
+            border:none;
+            border-radius:6px;
+            background:#3498db;
+            color:white;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#21618c;
+        }
+
+        .buttons{
+            margin-top:20px;
+            text-align:center;
+        }
+
+        #output{
+            margin-top:20px;
+            background:white;
+            padding:12px;
+            border:2px solid #ccc;
+            min-height:30px;
+            font-weight:bold;
+            color:#1f618d;
+        }
+
+        ul{
+            text-align:left;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>jQuery Interactive Profile</h1>
+
+    <div id="profile-card">
+
+        <img
+            id="profile-photo"
+            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+            alt="Nature">
+
+        <h2 id="student-name">Srwn</h2>
+
+        <p id="student-bio">
+            <b>Creative Frontend Student</b><br>
+            Loves coding, sunsets, and nature photography.
+        </p>
+
+        <input type="text" id="nickname-input" placeholder="Enter nickname">
+
+        <h3>Skills</h3>
+
+        <ul id="skills-list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>jQuery</li>
+        </ul>
+
+    </div>
+
+    <div class="buttons">
+
+        <h3>GET & SET</h3>
+
+        <button id="show-name">Show Name</button>
+        <button id="change-name">Change Name</button>
+        <button id="show-bio">Show Bio</button>
+        <button id="get-input">Get Input</button>
+        <button id="set-input">Set Input</button>
+
+        <h3>CSS CLASSES</h3>
+
+        <button id="highlight-card">Highlight Card</button>
+        <button id="remove-highlight">Remove Highlight</button>
+        <button id="toggle-dark">Toggle Dark Mode</button>
+        <button id="toggle-rounded">Toggle Rounded</button>
+
+        <h3>CSS METHOD</h3>
+
+        <button id="red-bg">Blue Background</button>
+        <button id="reset-bg">Reset Background</button>
+
+        <h3>HIDE & SHOW</h3>
+
+        <button id="hide-photo">Hide Photo</button>
+        <button id="show-photo">Show Photo</button>
+        <button id="toggle-bio">Toggle Bio</button>
+
+        <h3>FADE</h3>
+
+        <button id="fade-out">Fade Out Card</button>
+        <button id="fade-in">Fade In Card</button>
+        <button id="fade-half">Fade to 50%</button>
+
+        <h3>SLIDE</h3>
+
+        <button id="slide-up">Slide Up Skills</button>
+        <button id="slide-down">Slide Down Skills</button>
+        <button id="slide-toggle">Slide Toggle Skills</button>
+
+        <h3>ANIMATE</h3>
+
+        <button id="animate-card">Animate Card</button>
+
+    </div>
+
+    <div id="output">
+        Output will appear here...
+    </div>
+
+    <script>
+
+        $(document).ready(function(){
+
+            // =========================
+            // 1. GET & SET
+            // =========================
+
+            $("#show-name").click(function(){
+
+                let name = $("#student-name").text();
+
+                $("#output").text(name);
+
+            });
+
+            $("#change-name").click(function(){
+
+                $("#student-name").text("Srwn Developer");
+
+            });
+
+            $("#show-bio").click(function(){
+
+                let bio = $("#student-bio").html();
+
+                $("#output").text(bio);
+
+            });
+
+            // FIXED GET INPUT
+            $("#get-input").click(function(){
+
+                let nickname = $("#nickname-input").val();
+
+                $("#output").text("Nickname: " + nickname);
+
+            });
+
+            $("#set-input").click(function(){
+
+                $("#nickname-input").val("Nature Coder");
+
+            });
+
+            // =========================
+            // 2. CSS CLASSES
+            // =========================
+
+            // FIXED HIGHLIGHT EFFECT
+            $("#highlight-card").click(function(){
+
+                $("#profile-card").addClass("highlighted");
+
+            });
+
+            $("#remove-highlight").click(function(){
+
+                $("#profile-card").removeClass("highlighted");
+
+            });
+
+            $("#toggle-dark").click(function(){
+
+                $("#profile-card").toggleClass("dark-mode");
+
+            });
+
+            $("#toggle-rounded").click(function(){
+
+                $("#profile-photo").toggleClass("rounded");
+
+            });
+
+            // =========================
+            // 3. CSS METHOD
+            // =========================
+
+            $("#red-bg").click(function(){
+
+                $("#profile-card").css("background","#aed6f1");
+
+            });
+
+            $("#reset-bg").click(function(){
+
+                $("#profile-card").css("background","white");
+
+            });
+
+            // =========================
+            // 4. HIDE & SHOW
+            // =========================
+
+            $("#hide-photo").click(function(){
+
+                $("#profile-photo").hide("slow");
+
+            });
+
+            $("#show-photo").click(function(){
+
+                $("#profile-photo").show("slow");
+
+            });
+
+            $("#toggle-bio").click(function(){
+
+                $("#student-bio").toggle();
+
+            });
+
+            // =========================
+            // 5. FADE
+            // =========================
+
+            $("#fade-out").click(function(){
+
+                $("#profile-card").fadeOut();
+
+            });
+
+            $("#fade-in").click(function(){
+
+                $("#profile-card").fadeIn();
+});
+
+            $("#fade-half").click(function(){
+
+                $("#profile-card").fadeTo("slow",0.5);
+
+            });
+
+            // =========================
+            // 6. SLIDE
+            // =========================
+
+            $("#slide-up").click(function(){
+
+                $("#skills-list").slideUp();
+
+            });
+
+            $("#slide-down").click(function(){
+
+                $("#skills-list").slideDown();
+
+            });
+
+            $("#slide-toggle").click(function(){
+
+                $("#skills-list").slideToggle();
+
+            });
+
+            // =========================
+            // 7. ANIMATE
+            // =========================
+
+            $("#animate-card").click(function(){
+
+                $("#profile-card")
+                .animate({marginLeft:"200px"},1000)
+                .animate({marginLeft:"0px"},1000);
+
+            });
+
+            // =========================
+            // 8. EVENTS
+            // =========================
+
+            $("#profile-photo").mouseenter(function(){
+
+                $(this).addClass("shadow");
+
+            });
+
+            $("#profile-photo").mouseleave(function(){
+
+                $(this).removeClass("shadow");
+
+            });
+
+            // FIXED KEY EVENT
+            // Now it only shows pressed key while typing
+            // It will NOT replace the nickname output after clicking Get Input
+
+            $("#nickname-input").keyup(function(event){
+
+                $("#output").text("Typing: " + $(this).val());
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
